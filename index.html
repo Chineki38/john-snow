@@ -70,6 +70,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-w
 .spell svg{width:54px;height:54px;margin-bottom:10px}
 .spell h3{color:var(--ember2);margin-bottom:8px}
 .spell .t{font-size:14px;color:#ff9c7a;font-weight:700;margin-bottom:6px}
+.spell.later{background:#120c0c;border-style:dashed;opacity:.82}
+.spell.later .t{color:#c99a86}
 .limits{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .limits b{color:var(--ember)}
 .limits span{border:1px solid #4a2318;border-radius:999px;padding:5px 13px;font-size:15px}
@@ -217,7 +219,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   <div class="wrap">
     <div class="kick"><b>II</b>Magie</div>
     <h2>Une flamme qui ne brûle pas fort, mais qui tient longtemps</h2>
-    <p class="mute">Grimoire à trèfle à trois feuilles. Attribut : braise (feu).</p>
+    <p class="mute">Grimoire à trèfle à trois feuilles. Attribut : braise (feu). Au départ, John ne connaît qu'un sort, reçu avec son grimoire. Les deux autres sont ceux qu'il espère apprendre ensuite, en entrant en compagnie puis en progressant, après validation.</p>
     <div class="spells" id="spells"></div>
     <div class="limits"><b>Limites :</b><span>Peu de mana</span><span>Flammes faibles en attaque</span><span>S'épuise vite s'il force</span><span>Doit encore apprendre à se battre avec</span></div>
   </div>
@@ -294,11 +296,11 @@ const ico={
  mur:'<svg viewBox="0 0 54 54"><path d="M6 44h42" stroke="#4a2318" stroke-width="3"/><path d="M10 44c0-10 6-12 6-22 5 6 4 12 8 14 0-8 4-12 4-20 6 8 6 16 10 20 1-6 4-8 6-10 2 8 2 14 0 18z" fill="#ff6a3d" opacity=".85"/><path d="M14 44c2-8 8-6 10-12 2 6 8 8 10 12" fill="#ffb36b" opacity=".8"/></svg>'
 };
 const sorts=[
- ['lueur','Lueur de braise','Lumière','Une braise flotte près de lui et éclaire autour de lui. Utile la nuit, dans les ruelles ou les souterrains.'],
- ['temoin','Braise témoin','Observation','Il dépose une braise minuscule sur un objet ou à un endroit. Tant qu\'elle couve, il sent si on la déplace ou si on l\'éteint. Une magie d\'observation plus que de combat.'],
- ['mur','Mur de cendres chaudes','Protection','Un rideau de braises et de fumée pour protéger quelqu\'un ou couvrir une fuite. Il ne tient que quelques secondes.']
+ ['lueur','Lueur de braise','Sort de départ · lumière','Une braise flotte près de lui et éclaire autour de lui. Utile la nuit, dans les ruelles ou les souterrains.'],
+ ['temoin','Braise témoin','Plus tard · repère','Il dépose une braise minuscule sur un objet ou à un endroit, où elle luit plusieurs heures. Elle sert à marquer un passage ou un lieu à retrouver, visible de tous. Il ne sent rien à distance : c\'est un repère, pas une surveillance.'],
+ ['mur','Mur de cendres chaudes','Plus tard · protection','Un rideau de braises et de fumée pour protéger quelqu\'un ou couvrir une fuite. Il ne tient que quelques secondes.']
 ];
-document.getElementById('spells').innerHTML=sorts.map(([k,n,t,d])=>`<div class="spell">${ico[k]}<div class="t">${t}</div><h3>${n}</h3><p>${esc(d)}</p></div>`).join('');
+document.getElementById('spells').innerHTML=sorts.map(([k,n,t,d])=>`<div class="spell${k==='lueur'?'':' later'}">${ico[k]}<div class="t">${t}</div><h3>${n}</h3><p>${esc(d)}</p></div>`).join('');
 
 // histoire (chaque paragraphe ; "!" au début = passage ajouté, lié aux objectifs)
 const H=[
@@ -328,7 +330,7 @@ const H=[
 "Il ne devint pas un enfant particulièrement turbulent ou provocateur. Au contraire, il se montrait généralement calme, poli et respectueux envers les personnes qui l'entouraient.",
 "Ses parents lui avaient appris à écouter avant de répondre, à respecter les personnes plus âgées et à ne pas considérer les règles comme de simples contraintes.",
 "Il développa également une certaine curiosité envers le fonctionnement de la magie. Sans disposer d'un talent exceptionnel, il aimait observer les différentes utilisations que pouvaient en faire les habitants du royaume.",
-"!Le jour où il reçut son grimoire, John n'eut droit à aucune surprise éclatante : un trèfle à trois feuilles, comme la plupart des jeunes de son quartier. Sa magie se révéla être une magie de braise, une flamme modeste qui ne brûlait pas fort mais qui tenait longtemps. Elle éclairait une ruelle, réchauffait une pièce, et une petite braise laissée quelque part continuait de couver bien après son départ. Il s'amusa vite à en déposer sur des objets, et remarqua qu'il sentait lorsqu'on les déplaçait. Ce n'était pas une magie faite pour impressionner, mais elle lui ressemblait.",
+"!Le jour où il reçut son grimoire, John n'eut droit à aucune surprise éclatante : un trèfle à trois feuilles, comme la plupart des jeunes de son quartier. Sa magie se révéla être une magie de braise, une flamme modeste qui ne brûlait pas fort mais qui tenait longtemps. Elle éclairait une ruelle, réchauffait une pièce, et une petite braise laissée quelque part continuait de couver bien après son départ. Il s'amusa vite à en laisser sur son chemin pour retrouver sa route le soir, comme de petits repères qui luisaient encore des heures après. Ce n'était pas une magie faite pour impressionner, mais elle lui ressemblait.",
 "Il s'intéressait notamment aux applications pratiques de la magie dans la vie quotidienne, mais aussi à son utilisation par les Chevaliers-Mages.",
 "Toutefois, il ne nourrissait pas le rêve de devenir le mage le plus puissant de Clover.",
 "Son objectif était beaucoup plus simple : devenir quelqu'un sur qui les autres pourraient compter.",
